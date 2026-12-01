@@ -47,6 +47,8 @@ jobs:
         run: ./gradlew assemble
       - name: Install Android SDK
         uses: hannesa2/action-android/install-sdk@0.18.1
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest
       - name: Run instrumentation tests
         uses: hannesa2/action-android/emulator-run-cmd@0.18.1
         with:

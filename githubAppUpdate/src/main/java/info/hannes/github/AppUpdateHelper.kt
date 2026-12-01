@@ -69,9 +69,10 @@ object AppUpdateHelper {
 
                 versionList.body()?.firstOrNull()?.let { release ->
                     val assetApk = release.assets.find { it.name?.endsWith("release.apk") == true }
+                    val isNewer = isVersionNewer(release.tagName, currentVersionName)
 
-                    Log.d("AppUpdateHelper", release.tagName + " > " + currentVersionName + " " + (release.tagName > currentVersionName))
-                    if (release.tagName > currentVersionName) {
+                    Log.d("AppUpdateHelper", release.tagName + " > " + currentVersionName + " " + isNewer)
+                    if (isNewer) {
                         askUser(activity, currentVersionName, release, assetApk)
                     } else {
                         callback?.invoke("Nothing to do with ${release.tagName}")
@@ -97,11 +98,12 @@ object AppUpdateHelper {
 
             versionList.body()?.firstOrNull()?.let { release ->
                 val assetApk = release.assets.find { it.name?.endsWith("release.apk") == true }
+                val isNewer = isVersionNewer(release.tagName, currentVersionName)
 
-                Log.d("AppUpdateHelper", release.tagName + " > " + currentVersionName + " " + (release.tagName > currentVersionName))
+                Log.d("AppUpdateHelper", release.tagName + " > " + currentVersionName + " " + isNewer)
                 val text = "You use version $currentVersionName\n" +
                         "and there is a new version ${release.tagName}\n"
-                if (release.tagName > currentVersionName) {
+                if (isNewer) {
                     Notify.notification(appContext, text, "New version for '${getAppName(appContext)}'", assetApk, release)
                 }
             }

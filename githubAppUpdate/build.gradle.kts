@@ -43,6 +43,8 @@ dependencies {
     api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     api("androidx.lifecycle:lifecycle-runtime-ktx:2.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:5.5.1")
+
+    testImplementation("junit:junit:4.13.2")
 }
 
 afterEvaluate {
